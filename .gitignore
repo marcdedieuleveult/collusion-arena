@@ -8,3 +8,4 @@ __pycache__/
 # large binary outputs; metrics.json, configs and figures are committed
 results/**/*.npy
 !results/**/impulse_prices.npy
+.llm_cache/

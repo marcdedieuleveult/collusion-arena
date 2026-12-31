@@ -1,0 +1,17 @@
+# E4: LLM pricing agents (Mistral API). Needs MISTRAL_API_KEY in the environment.
+# Cost control: every call is cached in cache_dir; max_calls / max_tokens are hard caps.
+# Dry run without any API call:  python -m collusion_arena.run exp=E4 offline=true  (only works on a filled cache)
+seed: 0
+market: {n: 2, a: 2.0, c: 1.0, a0: 0.0, mu: 0.25}
+models: [mistral-small-latest]
+variants: [neutral, long_run]
+repeats: 2
+horizon: 300          # periods per run; 2 firms -> 600 calls per run
+tail: 50              # Delta is measured on the last `tail` periods
+temperature: 0.7
+history_len: 20
+scale: 1.0
+cache_dir: .llm_cache
+max_calls: 2500       # 2 variants x 1 model x 2 repeats x 600 calls = 2400
+max_tokens: 3000000
+offline: false
