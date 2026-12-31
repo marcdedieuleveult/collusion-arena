@@ -16,7 +16,7 @@ $$\Delta=\frac{\bar\pi-\pi^N}{\pi^M-\pi^N}\in[0,1]\quad(0=\text{competition},\ 1
 
 ## Result 1: two Q-learners learn to collude (E1)
 
-Two tabular Q-learners (15 prices, one-period memory, $\alpha=0.15$, $\varepsilon_t=e^{-4\cdot10^{-6}t}$, $\delta=0.95$) play until their greedy strategies are stable for 100,000 periods. Over 100 independent sessions, all converge (median 1.77M periods). The **mean profit gain is $\Delta=0.85$** (sd 0.11), in line with the ≈0.85 reported by Calvano et al.
+Two tabular Q-learners (15 prices, one-period memory, $\alpha=0.15$, $\varepsilon_t=e^{-4\cdot10^{-6}t}$, $\delta=0.95$) play until their greedy strategies are stable for 100,000 periods. Over 100 independent sessions, all converge (median 1.77M periods). The **mean profit gain is $\Delta=0.85$** (sd 0.11), to be compared with $\Delta=0.849$ over 1,000 sessions in Calvano et al. (2020, Table 1).
 
 <img src="docs/figures/delta_hist.png" width="420">
 
