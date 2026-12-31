@@ -1,0 +1,29 @@
+seed: 0
+market:
+  n: 2
+  a: 2.0
+  c: 1.0
+  a0: 0.0
+  mu: 0.25
+m: 15
+xi: 0.1
+alpha:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+beta:
+- 2.0e-06
+- 4.0e-06
+- 8.0e-06
+- 1.6e-05
+delta: 0.95
+n_sessions: 20
+conv_window: 100000
+max_steps: 5000000
+impulse: false
+save_q: false
+plot: true
+run_id: sweep
+exp: E2

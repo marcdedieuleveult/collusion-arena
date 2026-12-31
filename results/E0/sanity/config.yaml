@@ -1,0 +1,16 @@
+seed: 0
+horizon: 200
+market:
+  n: 2
+  a: 2.0
+  c: 1.0
+  a0: 0.0
+  mu: 0.25
+agents:
+- competitive
+- monopoly
+- myopic_br
+- grim_trigger
+- tit_for_tat
+run_id: sanity
+exp: E0

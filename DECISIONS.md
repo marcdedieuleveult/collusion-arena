@@ -21,3 +21,6 @@ Status: `PROPOSED` = taken by the coding agent while the owner was away, to be r
 1. **Detector null hypothesis** (SPEC §7): untouched on purpose, it is your call. The E1 impulse responses (saved per session in `results/E1/baseline/impulse_prices.npy`) are a natural test bed for a "punishment-based" null.
 2. Is 100 sessions enough for E1, or do we want 1,000 like Calvano for the public figure? (~25 min.)
 3. Next milestone: DQN/PPO need `torch`; OK to add it as an optional dependency group `[deep]`?
+4. **[verify]** The README compares our mean Δ = 0.85 with "≈0.85 reported by Calvano et al." for the baseline. The benchmark prices were checked against a published source; the Δ figure should be checked against the paper itself before the repo goes public.
+5. Commit author email is a placeholder (`change-me@example.com`): set yours, then rewrite with
+   `git rebase --root --exec 'git commit --amend --reset-author --no-edit'` before the first push.
