@@ -1,0 +1,15 @@
+# E1: reproduction of Calvano, Calzolari, Denicolò & Pastorello (AER 2020), baseline setting
+seed: 0
+market: {n: 2, a: 2.0, c: 1.0, a0: 0.0, mu: 0.25}
+m: 15            # number of prices on the grid
+xi: 0.1          # grid extends xi*(pM - pN) beyond [pN, pM]
+alpha: 0.15      # learning rate
+beta: 4.0e-6     # exploration: eps_t = exp(-beta t)
+delta: 0.95      # discount factor
+n_sessions: 100
+conv_window: 100000
+max_steps: 5000000
+impulse: true
+ir_horizon: 15
+save_q: true
+plot: true

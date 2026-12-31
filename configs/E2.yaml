@@ -1,0 +1,14 @@
+# E2: exploration / learning-rate sweep (Calvano Fig. 2 analogue, coarser grid)
+seed: 0
+market: {n: 2, a: 2.0, c: 1.0, a0: 0.0, mu: 0.25}
+m: 15
+xi: 0.1
+alpha: [0.05, 0.10, 0.15, 0.20, 0.25]
+beta: [2.0e-6, 4.0e-6, 8.0e-6, 1.6e-5]
+delta: 0.95
+n_sessions: 20          # per (alpha, beta) cell
+conv_window: 100000
+max_steps: 5000000
+impulse: false
+save_q: false
+plot: true
