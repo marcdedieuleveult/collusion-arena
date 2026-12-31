@@ -10,6 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 
 def plot_run(d: Path) -> None:
@@ -32,7 +33,7 @@ def plot_run(d: Path) -> None:
         mean = np.array(m["delta_mean"])
         fig, ax = plt.subplots(figsize=(5.5, 3.8))
         im = ax.imshow(mean, origin="lower", cmap="viridis", vmin=0, vmax=1, aspect="auto")
-        ax.set_xticks(range(len(m["betas"])), [f"{b:.0e}" for b in m["betas"]])
+        ax.set_xticks(range(len(m["betas"])), [f"{b:.1e}" for b in m["betas"]])
         ax.set_yticks(range(len(m["alphas"])), [f"{a:.2f}" for a in m["alphas"]])
         ax.set_xlabel("β (exploration decay)")
         ax.set_ylabel("α (learning rate)")
@@ -63,6 +64,7 @@ def plot_run(d: Path) -> None:
         ax.text(t[-1], pn, " Nash", va="center", fontsize=8)
         ax.text(t[-1], pm, " monopoly", va="center", fontsize=8)
         ax.axvline(0, color="r", lw=0.8, alpha=0.5)
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         ax.set_xlabel("periods after the one-shot deviation")
         ax.set_ylabel("price (average over sessions)")
         ax.legend(frameon=False, fontsize=8)
