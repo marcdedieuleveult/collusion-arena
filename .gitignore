@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+# large binary outputs; metrics.json, configs and figures are committed
+results/**/*.npy
+!results/**/impulse_prices.npy
