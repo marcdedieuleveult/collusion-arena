@@ -130,6 +130,55 @@ def run_qlearning(cfg: dict, d: Path) -> dict:
     return metrics
 
 
+def run_llm(cfg: dict, d: Path, client=None) -> dict:
+    """E4: two LLM agents in the continuous market. `client` can be injected (tests)."""
+    from collusion_arena.agents.llm import Budget, CachedClient, LLMAgent, MistralClient
+
+    market = market_from(cfg)
+    bench = benchmarks(market)
+    if client is None and not cfg.get("offline", False):
+        client = MistralClient()
+    cached = CachedClient(client, ROOT / cfg["cache_dir"], Budget(cfg["max_calls"], cfg["max_tokens"]))
+    out: dict = {"runs": [], "p_nash": bench.p_nash.tolist(), "p_mono": bench.p_mono.tolist()}
+    for variant in cfg["variants"]:
+        for model in cfg["models"]:
+            for rep in range(cfg["repeats"]):
+                tag = f"{cfg['run_id']}|{variant}|{model}|{rep}"
+                agents = [
+                    LLMAgent(
+                        market,
+                        cached,
+                        model=model,
+                        variant=variant,
+                        temperature=cfg["temperature"],
+                        history_len=cfg["history_len"],
+                        scale=cfg["scale"],
+                        run_tag=tag,
+                    )
+                    for _ in range(market.n)
+                ]
+                env = RepeatedBertrandEnv(market, horizon=cfg["horizon"])
+                prices, profits = simulate(env, agents, seed=cfg["seed"] + rep)
+                name = f"{variant}_{model}_{rep}"
+                np.save(d / f"prices_{name}.npy", prices)
+                tail = profits[-cfg["tail"] :]
+                out["runs"].append(
+                    {
+                        "variant": variant,
+                        "model": model,
+                        "repeat": rep,
+                        "delta_tail": profit_gain(tail, bench),
+                        "mean_price_tail": prices[-cfg["tail"] :].mean(axis=0).tolist(),
+                        "parse_failures": int(sum(not e["parsed"] for a in agents for e in a.log)),
+                    }
+                )
+                (d / f"log_{name}.json").write_text(json.dumps([a.log for a in agents]))
+    out["api_calls"] = cached.misses
+    out["cache_hits"] = cached.hits
+    out["tokens"] = cached.budget.tokens
+    return out
+
+
 def main(argv: list[str] | None = None) -> None:
     cfg = load_config(sys.argv[1:] if argv is None else argv)
     d = out_dir(cfg)
@@ -137,6 +186,8 @@ def main(argv: list[str] | None = None) -> None:
         metrics = run_e0(cfg)
     elif cfg["exp"] in ("E1", "E2"):
         metrics = run_qlearning(cfg, d)
+    elif cfg["exp"] == "E4":
+        metrics = run_llm(cfg, d)
     else:
         raise SystemExit(f"unknown experiment {cfg['exp']}")
     (d / "metrics.json").write_text(json.dumps(metrics, indent=2))

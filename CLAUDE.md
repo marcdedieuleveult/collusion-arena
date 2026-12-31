@@ -15,6 +15,7 @@ Project owner: Marc de Dieuleveult. Read `SPEC.md` first, then `DECISIONS.md`.
 - `collusion_arena/envs/market_env.py`: multi-agent repeated game (PettingZoo ParallelEnv-style API) and `simulate`.
 - `collusion_arena/agents/baselines.py`: Competitive, Monopoly, MyopicBR, GrimTrigger, TitForTat.
 - `collusion_arena/agents/qlearning.py`: tabular Q-learning, vectorized over independent sessions.
+- `collusion_arena/agents/llm.py`: LLM pricing agent, Mistral client, on-disk cache, budget, robust price parser.
 - `collusion_arena/metrics.py`: profit gain Δ, limit cycles, impulse responses.
 - `collusion_arena/run.py`: `python -m collusion_arena.run exp=E1 [key=value ...]`, configs in `configs/`.
 - `collusion_arena/plots.py`: figures, read only from `results/`.
@@ -26,5 +27,6 @@ pytest -q
 python -m collusion_arena.run exp=E0                      # baselines, seconds
 python -m collusion_arena.run exp=E1 n_sessions=10 run_id=quick   # ~1-2 min
 python -m collusion_arena.run exp=E1                      # full reproduction, ~3 min
-python -m collusion_arena.run exp=E2                      # alpha x beta sweep, ~15-30 min
+python -m collusion_arena.run exp=E2                      # alpha x beta sweep, ~10 min
+MISTRAL_API_KEY=... python -m collusion_arena.run exp=E4  # LLM agents, costs money: check configs/E4.yaml
 ```

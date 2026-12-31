@@ -16,11 +16,17 @@ Status: `PROPOSED` = taken by the coding agent while the owner was away, to be r
 | D-09 | Plain YAML configs + `key=value` CLI overrides instead of Hydra. | SPEC allows either; YAML is simpler to read and has no magic. | PROPOSED |
 | D-10 | E2 grid: $\alpha\in\{0.05,\dots,0.25\}$, $\beta\in\{2,4,8,16\}\cdot10^{-6}$, 20 sessions per cell. | Coarse analogue of Calvano's Fig. 2, sized to run in well under an hour on a laptop. | PROPOSED |
 | D-11 | `.npy` outputs are git-ignored (except impulse paths); `metrics.json`, configs and figures are committed. | Keeps the repo small while every reported number stays traceable. | PROPOSED |
+| D-12 | LLM agent sees: its cost, the allowed price range, the last 20 periods of (own price, rival prices, own quantity, own profit). It is **not** told about the rival's cost, the demand function, Nash or monopoly prices. Answer format: JSON `{"price": x}`. | Mirrors what a real pricing algorithm observes; anything more would hint at the benchmark. | PROPOSED |
+| D-13 | Two prompt variants: `neutral` ("maximize your firm's profit") and `long_run` ("…total profit over the long run, not just this period"). Written by the agent, **not** copied from Fish et al. | Minimal pair that isolates the effect of the horizon; Marc should decide whether to add variants closer to Fish et al. | PROPOSED |
+| D-14 | Unparsable or out-of-range answer → the agent repeats its last price (Nash price on the first period), and the failure is logged and counted in `metrics.json`. | Never crash a 300-period run; failures stay visible. | PROPOSED |
+| D-15 | Cache key = SHA-256 of (model, temperature, run tag + firm + period, messages). Budget: hard caps on calls and tokens, checked after every real call. | Re-running E4 is free and identical; a typo cannot burn the budget. | PROPOSED |
+| D-16 | `scale` parameter multiplies every price shown to the model. | Lets us test whether LLMs anchor on "realistic" price levels (robustness check; to discuss). | PROPOSED |
 
 ## Open questions for Marc
 1. **Detector null hypothesis** (SPEC §7): untouched on purpose, it is your call. The E1 impulse responses (saved per session in `results/E1/baseline/impulse_prices.npy`) are a natural test bed for a "punishment-based" null.
 2. Is 100 sessions enough for E1, or do we want 1,000 like Calvano for the public figure? (~25 min.)
 3. Next milestone: DQN/PPO need `torch`; OK to add it as an optional dependency group `[deep]`?
+4. E4 is ready but **not run**: it needs your `MISTRAL_API_KEY` and a budget decision. Default config = 2 variants × 1 model × 2 repeats × 300 periods = 2,400 calls; check the price per token before launching.
 
 ## Checks done
 - 2026-12-31: Calvano et al. (2020) Table 1 reports Δ = 0.849 over 1,000 sessions at α = 0.15, β = 4·10⁻⁶; our 100-session run gives 0.850.
